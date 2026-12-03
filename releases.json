@@ -70,5 +70,15 @@
     "notBefore": 1801066380,
     "bundleSha256": "11abe7dabdda0a6c6df6b56bba8b0a249126bb9aa712a0e1e5cb22cbb3888bdf",
     "videoSha256": "a80fd616992e0c136027369603a9386248ca685f47a68fe94b551fe54f2151b9"
+  },
+  {
+    "tag": "v0.2.0-beta.1",
+    "date": "2027-02-03",
+    "subject": "Beta de Android",
+    "commit": "2c37fe3f89de24c56b051de84e3f67073d72747c",
+    "notBefore": 1801671180,
+    "bundleSha256": "def2e673efff9d73cc994df6a1e5a8091aba3e727161c4e2fe02ac967393dbba",
+    "assetName": "MarginOCR-0.2.0-beta.1.apk",
+    "assetSha256": "ac337d436012c8906c1382cc290d8bc7d5f83fc1c8b88df494f430b761915339"
   }
 ]
