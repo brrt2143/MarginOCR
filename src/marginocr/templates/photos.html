@@ -1,0 +1,24 @@
+{% macro photo_rows(items) %}
+  <ul class="jobs">
+    {% for item in items %}
+    <li><a href="{{ url_for('job_page', job_id=item.job.id) }}">
+      <strong>{{ item.job.name }}</strong>
+      <span>{{ books[item.job.book_id].title if item.job.book_id in books else 'Sin asignar' }} · {{ item.label }}</span>
+    </a></li>
+    {% endfor %}
+  </ul>
+{% endmacro %}
+{% set pending = photos|selectattr('pending')|list %}
+{% set others = photos|rejectattr('pending')|list %}
+{% if pending %}
+  <h3>Por revisar</h3>
+  {{ photo_rows(pending) }}
+  {% if others %}<h3>Otras fotografías</h3>{% endif %}
+{% endif %}
+{% if others %}{{ photo_rows(others) }}{% endif %}
+{% if not photos %}<p class="muted">Aún no hay fotografías en la cola.</p>{% endif %}
+{% if rejections %}
+  <details><summary>Archivos rechazados</summary>
+    <ul>{% for item in rejections %}<li>{{ item.name }} · {{ item.detail or item.reason }}</li>{% endfor %}</ul>
+  </details>
+{% endif %}

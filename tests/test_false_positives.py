@@ -1,0 +1,29 @@
+from marginocr.associate import associate
+from marginocr.highlights import detect_highlights
+from marginocr.marks import detect_marks
+from marginocr.underlines import detect_underlines
+
+
+def _confirmed(page):
+    pred = associate(
+        detect_highlights(page.image)
+        + detect_underlines(page.image, page.words)
+        + detect_marks(page.image, page.words),
+        page.words,
+    )
+    return [r for r in pred if r.confirmed]
+
+
+def test_unmarked_page_has_no_quotes(synth_by_name):
+    _path, page = synth_by_name["no_marks"]
+    assert _confirmed(page) == []
+
+
+def test_table_is_not_quoted(synth_by_name):
+    _path, page = synth_by_name["table_false_positive"]
+    assert _confirmed(page) == []
+
+
+def test_shadow_and_wrinkle_are_not_quoted(synth_by_name):
+    _path, page = synth_by_name["shadow_wrinkle"]
+    assert _confirmed(page) == []

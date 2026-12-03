@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -u
+
+project=$(cd -- "$(dirname -- "$0")/.." && pwd -P) || exit 1
+cd -- "$project" || exit 1
+"$project/.venv/bin/marginocr" start --demo-vault
+status=$?
+if [[ "$status" -ne 0 && -t 0 ]]; then
+    read -r -p 'Pulsa Intro para cerrar la terminal…' _
+fi
+exit "$status"

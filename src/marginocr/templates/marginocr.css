@@ -1,0 +1,60 @@
+:root {
+  color-scheme: light;
+  --paper: #f6f3ed;
+  --card: #fffdf9;
+  --ink: #292921;
+  --muted: #5b6155;
+  --line: #d6dbd0;
+  --green: #244b3b;
+  --green-soft: #e5ede5;
+  font: 16px/1.55 system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); }
+.bar { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); padding: .65rem max(1rem, calc((100% - 46rem) / 2)); background: var(--card); }
+.brand { font: 700 1.5rem Georgia, serif; color: var(--green); text-decoration: none; }
+main { max-width: 48rem; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
+h1, h2 { font-family: Georgia, serif; line-height: 1.15; }
+h1 { margin: .3rem 0 1.25rem; font-size: clamp(1.85rem, 5vw, 2.7rem); }
+h2, legend { font-size: 1.25rem; margin: 0 0 .55rem; }
+h3 { font-size: 1rem; margin: .65rem 0 .15rem; }
+legend { padding: 0 .35rem; font-weight: 600; }
+a { color: var(--green); }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid #97611d; outline-offset: 2px; }
+.card { border: 1px solid var(--line); border-radius: .8rem; background: var(--card); padding: 1rem 1.2rem; margin: 0 0 1.05rem; min-width: 0; }
+.login { max-width: 27rem; margin: 8vh auto 0; }
+label { display: grid; gap: .25rem; margin: .5rem 0 .8rem; font-weight: 550; }
+input, select, textarea, button { font: inherit; border-radius: .38rem; }
+input, select, textarea { width: 100%; min-width: 0; border: 1px solid #a1ae9e; padding: .45rem .55rem; color: var(--ink); background: #fff; }
+textarea { resize: vertical; }
+button { border: 1px solid var(--green); background: var(--green); color: #fff; padding: .5rem .85rem; min-height: 2.75rem; cursor: pointer; }
+button.secondary, button.quiet { background: var(--green-soft); color: var(--green); border-color: transparent; }
+.quiet { font-size: .9rem; }
+.inline, .actions, .split { display: flex; gap: .65rem; flex-wrap: wrap; }
+.inline { align-items: center; }
+.inline button { align-self: end; margin-bottom: .8rem; }
+.grow { flex: 1 1 10rem; }
+.actions { margin-top: 1rem; }
+.split { justify-content: space-between; align-items: baseline; }
+details { margin-top: .65rem; }
+summary { color: var(--green); cursor: pointer; min-height: 2.75rem; align-content: center; }
+code, .filename, .jobs a { overflow-wrap: anywhere; }
+.jobs { margin: 0; padding: 0; list-style: none; }
+.jobs li + li { border-top: 1px solid var(--line); }
+.jobs a { display: grid; gap: .15rem; padding: .7rem 0; text-decoration: none; }
+.jobs a:hover strong { text-decoration: underline; }
+.jobs span, .muted { color: var(--muted); }
+.notice { padding: .6rem .8rem; border-radius: .38rem; background: var(--green-soft); }
+.notice.error { color: #742a24; background: #f9e9e2; }
+.section-label { color: var(--muted); font-size: .9rem; margin: 0 0 .25rem; }
+.book-title { font-size: 1.65rem; overflow-wrap: anywhere; }
+.byline { color: var(--muted); margin: -.25rem 0 .95rem; }
+.decisions { display: flex; flex-wrap: wrap; gap: .3rem; }
+.decisions label { display: flex; flex: 1 1 auto; align-items: center; justify-content: center; gap: .3rem; min-height: 2.75rem; padding: .25rem .45rem; margin: 0; border: 1px solid #a1ae9e; border-radius: .4rem; cursor: pointer; }
+.decisions label:has(:checked) { background: var(--green-soft); border-color: var(--green); }
+.decisions input { width: auto; accent-color: var(--green); margin: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.review-actions { position: sticky; bottom: 0; display: flex; gap: .6rem; flex-wrap: wrap; padding: .6rem 0 max(.6rem, env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--line); }
+.review-actions button { flex: 1 1 auto; }
+.preview { margin: 0 0 1.2rem; }
+.preview img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: .45rem; }

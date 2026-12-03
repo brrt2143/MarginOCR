@@ -1,0 +1,1565 @@
+{
+  "schema_version": "1.0",
+  "engine": "marginocr",
+  "book": {
+    "id": "ensayo-sobre-el-margen",
+    "title": "Ensayo sobre el margen",
+    "author": "Ada Ficticia",
+    "language": "spa+eng"
+  },
+  "pages": [
+    {
+      "image_path": "fixtures/synth/mixed.png",
+      "page_number": 7,
+      "width": 900,
+      "height": 1200,
+      "words": [
+        {
+          "id": 0,
+          "text": "La",
+          "bbox": [
+            80,
+            118,
+            26,
+            16
+          ],
+          "conf": 99.0,
+          "line_id": 0
+        },
+        {
+          "id": 1,
+          "text": "memoria",
+          "bbox": [
+            114,
+            117,
+            96,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 0
+        },
+        {
+          "id": 2,
+          "text": "no",
+          "bbox": [
+            218,
+            122,
+            27,
+            12
+          ],
+          "conf": 99.0,
+          "line_id": 0
+        },
+        {
+          "id": 3,
+          "text": "es",
+          "bbox": [
+            253,
+            122,
+            22,
+            12
+          ],
+          "conf": 99.0,
+          "line_id": 0
+        },
+        {
+          "id": 4,
+          "text": "un",
+          "bbox": [
+            283,
+            122,
+            28,
+            12
+          ],
+          "conf": 99.0,
+          "line_id": 0
+        },
+        {
+          "id": 5,
+          "text": "archivo",
+          "bbox": [
+            319,
+            117,
+            80,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 0
+        },
+        {
+          "id": 6,
+          "text": "cerrado.",
+          "bbox": [
+            407,
+            117,
+            87,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 0
+        },
+        {
+          "id": 7,
+          "text": "Cada",
+          "bbox": [
+            80,
+            159,
+            52,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 1
+        },
+        {
+          "id": 8,
+          "text": "lectura",
+          "bbox": [
+            140,
+            159,
+            73,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 1
+        },
+        {
+          "id": 9,
+          "text": "abre",
+          "bbox": [
+            221,
+            159,
+            48,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 1
+        },
+        {
+          "id": 10,
+          "text": "una",
+          "bbox": [
+            277,
+            164,
+            41,
+            12
+          ],
+          "conf": 99.0,
+          "line_id": 1
+        },
+        {
+          "id": 11,
+          "text": "rendija",
+          "bbox": [
+            326,
+            159,
+            76,
+            22
+          ],
+          "conf": 99.0,
+          "line_id": 1
+        },
+        {
+          "id": 12,
+          "text": "nueva.",
+          "bbox": [
+            410,
+            164,
+            71,
+            12
+          ],
+          "conf": 99.0,
+          "line_id": 1
+        },
+        {
+          "id": 13,
+          "text": "El",
+          "bbox": [
+            80,
+            201,
+            21,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 2
+        },
+        {
+          "id": 14,
+          "text": "margen",
+          "bbox": [
+            109,
+            206,
+            81,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 2
+        },
+        {
+          "id": 15,
+          "text": "guarda",
+          "bbox": [
+            198,
+            201,
+            74,
+            22
+          ],
+          "conf": 99.0,
+          "line_id": 2
+        },
+        {
+          "id": 16,
+          "text": "lo",
+          "bbox": [
+            280,
+            201,
+            20,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 2
+        },
+        {
+          "id": 17,
+          "text": "que",
+          "bbox": [
+            308,
+            206,
+            39,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 2
+        },
+        {
+          "id": 18,
+          "text": "el",
+          "bbox": [
+            355,
+            201,
+            19,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 2
+        },
+        {
+          "id": 19,
+          "text": "texto",
+          "bbox": [
+            382,
+            203,
+            53,
+            15
+          ],
+          "conf": 99.0,
+          "line_id": 2
+        },
+        {
+          "id": 20,
+          "text": "calla.",
+          "bbox": [
+            443,
+            201,
+            55,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 2
+        },
+        {
+          "id": 21,
+          "text": "Subrayar",
+          "bbox": [
+            80,
+            243,
+            97,
+            22
+          ],
+          "conf": 99.0,
+          "line_id": 3
+        },
+        {
+          "id": 22,
+          "text": "es",
+          "bbox": [
+            185,
+            248,
+            22,
+            12
+          ],
+          "conf": 99.0,
+          "line_id": 3
+        },
+        {
+          "id": 23,
+          "text": "una",
+          "bbox": [
+            215,
+            248,
+            41,
+            12
+          ],
+          "conf": 99.0,
+          "line_id": 3
+        },
+        {
+          "id": 24,
+          "text": "forma",
+          "bbox": [
+            264,
+            243,
+            64,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 3
+        },
+        {
+          "id": 25,
+          "text": "de",
+          "bbox": [
+            336,
+            243,
+            25,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 3
+        },
+        {
+          "id": 26,
+          "text": "volver.",
+          "bbox": [
+            369,
+            243,
+            70,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 3
+        },
+        {
+          "id": 27,
+          "text": "Nada",
+          "bbox": [
+            80,
+            285,
+            55,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 4
+        },
+        {
+          "id": 28,
+          "text": "de",
+          "bbox": [
+            143,
+            285,
+            25,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 4
+        },
+        {
+          "id": 29,
+          "text": "esto",
+          "bbox": [
+            176,
+            287,
+            42,
+            15
+          ],
+          "conf": 99.0,
+          "line_id": 4
+        },
+        {
+          "id": 30,
+          "text": "viaja",
+          "bbox": [
+            226,
+            285,
+            51,
+            22
+          ],
+          "conf": 99.0,
+          "line_id": 4
+        },
+        {
+          "id": 31,
+          "text": "a",
+          "bbox": [
+            285,
+            290,
+            12,
+            12
+          ],
+          "conf": 99.0,
+          "line_id": 4
+        },
+        {
+          "id": 32,
+          "text": "un",
+          "bbox": [
+            305,
+            290,
+            28,
+            12
+          ],
+          "conf": 99.0,
+          "line_id": 4
+        },
+        {
+          "id": 33,
+          "text": "servidor",
+          "bbox": [
+            341,
+            285,
+            89,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 4
+        },
+        {
+          "id": 34,
+          "text": "ajeno.",
+          "bbox": [
+            438,
+            285,
+            63,
+            22
+          ],
+          "conf": 99.0,
+          "line_id": 4
+        }
+      ],
+      "regions": [
+        {
+          "id": "h-001",
+          "kind": "highlight",
+          "subtype": "yellow",
+          "bbox": [
+            76,
+            115,
+            422,
+            23
+          ],
+          "polygon": [
+            [
+              76,
+              115
+            ],
+            [
+              498,
+              115
+            ],
+            [
+              498,
+              138
+            ],
+            [
+              76,
+              138
+            ]
+          ],
+          "score": 1.0,
+          "word_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "text": "La memoria no es un archivo cerrado.",
+          "confirmed": true,
+          "color": "yellow"
+        },
+        {
+          "id": "u-001",
+          "kind": "underline",
+          "subtype": "pencil",
+          "bbox": [
+            79,
+            266,
+            362,
+            8
+          ],
+          "polygon": [
+            [
+              79,
+              269
+            ],
+            [
+              132,
+              270
+            ],
+            [
+              184,
+              273
+            ],
+            [
+              236,
+              269
+            ],
+            [
+              285,
+              271
+            ],
+            [
+              335,
+              270
+            ],
+            [
+              390,
+              271
+            ],
+            [
+              440,
+              267
+            ]
+          ],
+          "score": 0.75,
+          "word_ids": [
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ],
+          "text": "Subrayar es una forma de volver.",
+          "confirmed": true,
+          "color": "pencil"
+        }
+      ],
+      "transform": {
+        "original_width": 900,
+        "original_height": 1200,
+        "working_width": 900,
+        "working_height": 1200,
+        "deskew_angle_deg": 0.0,
+        "scale": 1.0
+      }
+    },
+    {
+      "image_path": "fixtures/synth/underline_pencil.png",
+      "page_number": 8,
+      "width": 900,
+      "height": 1200,
+      "words": [
+        {
+          "id": 0,
+          "text": "La",
+          "bbox": [
+            80,
+            118,
+            26,
+            16
+          ],
+          "conf": 99.0,
+          "line_id": 0
+        },
+        {
+          "id": 1,
+          "text": "memoria",
+          "bbox": [
+            114,
+            117,
+            96,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 0
+        },
+        {
+          "id": 2,
+          "text": "no",
+          "bbox": [
+            218,
+            122,
+            27,
+            12
+          ],
+          "conf": 99.0,
+          "line_id": 0
+        },
+        {
+          "id": 3,
+          "text": "es",
+          "bbox": [
+            253,
+            122,
+            22,
+            12
+          ],
+          "conf": 99.0,
+          "line_id": 0
+        },
+        {
+          "id": 4,
+          "text": "un",
+          "bbox": [
+            283,
+            122,
+            28,
+            12
+          ],
+          "conf": 99.0,
+          "line_id": 0
+        },
+        {
+          "id": 5,
+          "text": "archivo",
+          "bbox": [
+            319,
+            117,
+            80,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 0
+        },
+        {
+          "id": 6,
+          "text": "cerrado.",
+          "bbox": [
+            407,
+            117,
+            87,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 0
+        },
+        {
+          "id": 7,
+          "text": "Cada",
+          "bbox": [
+            80,
+            159,
+            52,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 1
+        },
+        {
+          "id": 8,
+          "text": "lectura",
+          "bbox": [
+            140,
+            159,
+            73,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 1
+        },
+        {
+          "id": 9,
+          "text": "abre",
+          "bbox": [
+            221,
+            159,
+            48,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 1
+        },
+        {
+          "id": 10,
+          "text": "una",
+          "bbox": [
+            277,
+            164,
+            41,
+            12
+          ],
+          "conf": 99.0,
+          "line_id": 1
+        },
+        {
+          "id": 11,
+          "text": "rendija",
+          "bbox": [
+            326,
+            159,
+            76,
+            22
+          ],
+          "conf": 99.0,
+          "line_id": 1
+        },
+        {
+          "id": 12,
+          "text": "nueva.",
+          "bbox": [
+            410,
+            164,
+            71,
+            12
+          ],
+          "conf": 99.0,
+          "line_id": 1
+        },
+        {
+          "id": 13,
+          "text": "El",
+          "bbox": [
+            80,
+            201,
+            21,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 2
+        },
+        {
+          "id": 14,
+          "text": "margen",
+          "bbox": [
+            109,
+            206,
+            81,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 2
+        },
+        {
+          "id": 15,
+          "text": "guarda",
+          "bbox": [
+            198,
+            201,
+            74,
+            22
+          ],
+          "conf": 99.0,
+          "line_id": 2
+        },
+        {
+          "id": 16,
+          "text": "lo",
+          "bbox": [
+            280,
+            201,
+            20,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 2
+        },
+        {
+          "id": 17,
+          "text": "que",
+          "bbox": [
+            308,
+            206,
+            39,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 2
+        },
+        {
+          "id": 18,
+          "text": "el",
+          "bbox": [
+            355,
+            201,
+            19,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 2
+        },
+        {
+          "id": 19,
+          "text": "texto",
+          "bbox": [
+            382,
+            203,
+            53,
+            15
+          ],
+          "conf": 99.0,
+          "line_id": 2
+        },
+        {
+          "id": 20,
+          "text": "calla.",
+          "bbox": [
+            443,
+            201,
+            55,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 2
+        },
+        {
+          "id": 21,
+          "text": "Subrayar",
+          "bbox": [
+            80,
+            243,
+            97,
+            22
+          ],
+          "conf": 99.0,
+          "line_id": 3
+        },
+        {
+          "id": 22,
+          "text": "es",
+          "bbox": [
+            185,
+            248,
+            22,
+            12
+          ],
+          "conf": 99.0,
+          "line_id": 3
+        },
+        {
+          "id": 23,
+          "text": "una",
+          "bbox": [
+            215,
+            248,
+            41,
+            12
+          ],
+          "conf": 99.0,
+          "line_id": 3
+        },
+        {
+          "id": 24,
+          "text": "forma",
+          "bbox": [
+            264,
+            243,
+            64,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 3
+        },
+        {
+          "id": 25,
+          "text": "de",
+          "bbox": [
+            336,
+            243,
+            25,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 3
+        },
+        {
+          "id": 26,
+          "text": "volver.",
+          "bbox": [
+            369,
+            243,
+            70,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 3
+        },
+        {
+          "id": 27,
+          "text": "Nada",
+          "bbox": [
+            80,
+            285,
+            55,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 4
+        },
+        {
+          "id": 28,
+          "text": "de",
+          "bbox": [
+            143,
+            285,
+            25,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 4
+        },
+        {
+          "id": 29,
+          "text": "esto",
+          "bbox": [
+            176,
+            287,
+            42,
+            15
+          ],
+          "conf": 99.0,
+          "line_id": 4
+        },
+        {
+          "id": 30,
+          "text": "viaja",
+          "bbox": [
+            226,
+            285,
+            51,
+            22
+          ],
+          "conf": 99.0,
+          "line_id": 4
+        },
+        {
+          "id": 31,
+          "text": "a",
+          "bbox": [
+            285,
+            290,
+            12,
+            12
+          ],
+          "conf": 99.0,
+          "line_id": 4
+        },
+        {
+          "id": 32,
+          "text": "un",
+          "bbox": [
+            305,
+            290,
+            28,
+            12
+          ],
+          "conf": 99.0,
+          "line_id": 4
+        },
+        {
+          "id": 33,
+          "text": "servidor",
+          "bbox": [
+            341,
+            285,
+            89,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 4
+        },
+        {
+          "id": 34,
+          "text": "ajeno.",
+          "bbox": [
+            438,
+            285,
+            63,
+            22
+          ],
+          "conf": 99.0,
+          "line_id": 4
+        }
+      ],
+      "regions": [
+        {
+          "id": "u-001",
+          "kind": "underline",
+          "subtype": "pencil",
+          "bbox": [
+            79,
+            182,
+            404,
+            8
+          ],
+          "polygon": [
+            [
+              79,
+              186
+            ],
+            [
+              139,
+              186
+            ],
+            [
+              197,
+              188
+            ],
+            [
+              254,
+              187
+            ],
+            [
+              311,
+              186
+            ],
+            [
+              365,
+              188
+            ],
+            [
+              419,
+              185
+            ],
+            [
+              482,
+              184
+            ]
+          ],
+          "score": 0.75,
+          "word_ids": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "text": "Cada lectura abre una rendija nueva.",
+          "confirmed": true,
+          "color": "pencil"
+        }
+      ],
+      "transform": {
+        "original_width": 900,
+        "original_height": 1200,
+        "working_width": 900,
+        "working_height": 1200,
+        "deskew_angle_deg": 0.0,
+        "scale": 1.0
+      }
+    },
+    {
+      "image_path": "fixtures/synth/underline_pen_straight.png",
+      "page_number": 9,
+      "width": 900,
+      "height": 1200,
+      "words": [
+        {
+          "id": 0,
+          "text": "The",
+          "bbox": [
+            80,
+            117,
+            39,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 0
+        },
+        {
+          "id": 1,
+          "text": "page",
+          "bbox": [
+            127,
+            122,
+            50,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 0
+        },
+        {
+          "id": 2,
+          "text": "keeps",
+          "bbox": [
+            185,
+            117,
+            59,
+            22
+          ],
+          "conf": 99.0,
+          "line_id": 0
+        },
+        {
+          "id": 3,
+          "text": "a",
+          "bbox": [
+            252,
+            122,
+            12,
+            12
+          ],
+          "conf": 99.0,
+          "line_id": 0
+        },
+        {
+          "id": 4,
+          "text": "quiet",
+          "bbox": [
+            272,
+            117,
+            54,
+            22
+          ],
+          "conf": 99.0,
+          "line_id": 0
+        },
+        {
+          "id": 5,
+          "text": "second",
+          "bbox": [
+            334,
+            117,
+            73,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 0
+        },
+        {
+          "id": 6,
+          "text": "voice.",
+          "bbox": [
+            415,
+            117,
+            61,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 0
+        },
+        {
+          "id": 7,
+          "text": "A",
+          "bbox": [
+            80,
+            160,
+            16,
+            16
+          ],
+          "conf": 99.0,
+          "line_id": 1
+        },
+        {
+          "id": 8,
+          "text": "pencil",
+          "bbox": [
+            104,
+            159,
+            64,
+            22
+          ],
+          "conf": 99.0,
+          "line_id": 1
+        },
+        {
+          "id": 9,
+          "text": "line",
+          "bbox": [
+            176,
+            159,
+            40,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 1
+        },
+        {
+          "id": 10,
+          "text": "can",
+          "bbox": [
+            224,
+            164,
+            37,
+            12
+          ],
+          "conf": 99.0,
+          "line_id": 1
+        },
+        {
+          "id": 11,
+          "text": "hold",
+          "bbox": [
+            269,
+            159,
+            47,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 1
+        },
+        {
+          "id": 12,
+          "text": "a",
+          "bbox": [
+            324,
+            164,
+            12,
+            12
+          ],
+          "conf": 99.0,
+          "line_id": 1
+        },
+        {
+          "id": 13,
+          "text": "whole",
+          "bbox": [
+            344,
+            159,
+            64,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 1
+        },
+        {
+          "id": 14,
+          "text": "argument.",
+          "bbox": [
+            416,
+            161,
+            109,
+            20
+          ],
+          "conf": 99.0,
+          "line_id": 1
+        },
+        {
+          "id": 15,
+          "text": "Ink",
+          "bbox": [
+            80,
+            201,
+            35,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 2
+        },
+        {
+          "id": 16,
+          "text": "is",
+          "bbox": [
+            123,
+            201,
+            17,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 2
+        },
+        {
+          "id": 17,
+          "text": "darker",
+          "bbox": [
+            148,
+            201,
+            71,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 2
+        },
+        {
+          "id": 18,
+          "text": "and",
+          "bbox": [
+            227,
+            201,
+            41,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 2
+        },
+        {
+          "id": 19,
+          "text": "thinner",
+          "bbox": [
+            276,
+            201,
+            80,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 2
+        },
+        {
+          "id": 20,
+          "text": "than",
+          "bbox": [
+            364,
+            201,
+            48,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 2
+        },
+        {
+          "id": 21,
+          "text": "graphite.",
+          "bbox": [
+            420,
+            201,
+            94,
+            22
+          ],
+          "conf": 99.0,
+          "line_id": 2
+        },
+        {
+          "id": 22,
+          "text": "Tables",
+          "bbox": [
+            80,
+            243,
+            67,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 3
+        },
+        {
+          "id": 23,
+          "text": "and",
+          "bbox": [
+            155,
+            243,
+            41,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 3
+        },
+        {
+          "id": 24,
+          "text": "shadows",
+          "bbox": [
+            204,
+            243,
+            91,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 3
+        },
+        {
+          "id": 25,
+          "text": "should",
+          "bbox": [
+            303,
+            243,
+            71,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 3
+        },
+        {
+          "id": 26,
+          "text": "not",
+          "bbox": [
+            382,
+            245,
+            35,
+            15
+          ],
+          "conf": 99.0,
+          "line_id": 3
+        },
+        {
+          "id": 27,
+          "text": "become",
+          "bbox": [
+            425,
+            243,
+            81,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 3
+        },
+        {
+          "id": 28,
+          "text": "quotes.",
+          "bbox": [
+            514,
+            245,
+            75,
+            20
+          ],
+          "conf": 99.0,
+          "line_id": 3
+        },
+        {
+          "id": 29,
+          "text": "This",
+          "bbox": [
+            80,
+            285,
+            44,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 4
+        },
+        {
+          "id": 30,
+          "text": "fixture",
+          "bbox": [
+            132,
+            285,
+            71,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 4
+        },
+        {
+          "id": 31,
+          "text": "is",
+          "bbox": [
+            211,
+            285,
+            17,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 4
+        },
+        {
+          "id": 32,
+          "text": "synthetic",
+          "bbox": [
+            236,
+            285,
+            96,
+            22
+          ],
+          "conf": 99.0,
+          "line_id": 4
+        },
+        {
+          "id": 33,
+          "text": "and",
+          "bbox": [
+            340,
+            285,
+            41,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 4
+        },
+        {
+          "id": 34,
+          "text": "labelled",
+          "bbox": [
+            389,
+            285,
+            84,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 4
+        },
+        {
+          "id": 35,
+          "text": "as",
+          "bbox": [
+            481,
+            290,
+            22,
+            12
+          ],
+          "conf": 99.0,
+          "line_id": 4
+        },
+        {
+          "id": 36,
+          "text": "such.",
+          "bbox": [
+            511,
+            285,
+            54,
+            17
+          ],
+          "conf": 99.0,
+          "line_id": 4
+        }
+      ],
+      "regions": [
+        {
+          "id": "u-001",
+          "kind": "underline",
+          "subtype": "pen",
+          "bbox": [
+            79,
+            184,
+            448,
+            5
+          ],
+          "polygon": [
+            [
+              79,
+              185
+            ],
+            [
+              143,
+              187
+            ],
+            [
+              207,
+              187
+            ],
+            [
+              270,
+              184
+            ],
+            [
+              334,
+              188
+            ],
+            [
+              398,
+              185
+            ],
+            [
+              462,
+              184
+            ],
+            [
+              526,
+              187
+            ]
+          ],
+          "score": 0.75,
+          "word_ids": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "text": "A pencil line can hold a whole argument.",
+          "confirmed": true,
+          "color": "pen"
+        }
+      ],
+      "transform": {
+        "original_width": 900,
+        "original_height": 1200,
+        "working_width": 900,
+        "working_height": 1200,
+        "deskew_angle_deg": 0.0,
+        "scale": 1.0
+      }
+    }
+  ]
+}
