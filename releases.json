@@ -1,0 +1,74 @@
+[
+  {
+    "tag": "v0.1.0",
+    "date": "2026-12-09",
+    "subject": "OCR selectivo",
+    "commit": "0e07275024c6d6d6c8f58e90b2f67011b0d0dee6",
+    "notBefore": 1796832780,
+    "bundleSha256": "c62885e71ca3c4ab7b37d7772955d884b6479bce586036338f90d38541286b22",
+    "videoSha256": "1312a3d727c6abd75ca87d4dae8de0bd85e4fd227986e6d579145d39ed11f72c"
+  },
+  {
+    "tag": "v0.1.1",
+    "date": "2026-12-16",
+    "subject": "Subrayados a lápiz y bolígrafo",
+    "commit": "bfbd3cd4264005228227211726bb2112e8032d54",
+    "notBefore": 1797437580,
+    "bundleSha256": "3d51a614aaf4766b6b22126d3d557ac4a685ca0fc565a1ed6da2b8f4470b0a85",
+    "videoSha256": "554b42368cdab4446e9d65495d4a8e18e6652f66739ff62ca832fb4b6aad76ea"
+  },
+  {
+    "tag": "v0.1.2",
+    "date": "2026-12-23",
+    "subject": "Evaluación reproducible",
+    "commit": "0dfdfdfc69f80d05eb5121eb7e995e41dd0d3072",
+    "notBefore": 1798042380,
+    "bundleSha256": "88a353b3eb1cb0c0ae71ad549d4914ac32b68cb505c1fd14c2544a1b6c149aa0",
+    "videoSha256": "2f5d44f7b8fd82bf6092f3e28a17e4eda526c0e4359c252fc94baf6140f31811"
+  },
+  {
+    "tag": "v0.1.3",
+    "date": "2026-12-30",
+    "subject": "Recepción local y deduplicación",
+    "commit": "5172d5a44ca05617a5209d08a4e61b96c28ca395",
+    "notBefore": 1798647180,
+    "bundleSha256": "d1df0d065d52e6f93e3bed5d39cf2ec51f92811881b740be792a60a5fe83c451",
+    "videoSha256": "975025dfd37466191be865f2ec75c6284f83f774d315fcf8989b09e2a2ad8f47"
+  },
+  {
+    "tag": "v0.1.4",
+    "date": "2027-01-06",
+    "subject": "Revisión desde el navegador",
+    "commit": "01a08e31de4a3ec705fdc8ad090ce01820d32785",
+    "notBefore": 1799251980,
+    "bundleSha256": "d03958c1026a70348d23ae729b04ff126555b2314b2e9900ef61d7ae4946c0cd",
+    "videoSha256": "ddd5a14c3f3261b939379e9d07bef77203d6ba9f8ec3e674eeeecde86550e2b9"
+  },
+  {
+    "tag": "v0.1.5",
+    "date": "2027-01-13",
+    "subject": "Exportación CODE",
+    "commit": "cfb6550c3695293c7ef6ca2c3d7a89c4300334ba",
+    "notBefore": 1799856780,
+    "bundleSha256": "97483c19637e83c4c1acea9e5dcad4365d99523b305602a52200a63370648921",
+    "videoSha256": "0f2a628438f145c5249a3439f2614fcd6700df40950ed40d5fd90caafcdb1d7c"
+  },
+  {
+    "tag": "v0.1.6",
+    "date": "2027-01-20",
+    "subject": "Arranque y pruebas de fiabilidad",
+    "commit": "1c55cf527d6147e18b75138890454deff28c9052",
+    "notBefore": 1800461580,
+    "bundleSha256": "f80fc4d377a37884daae74b9032728701925f7464cae0b80e89fad4ef01f4e6c",
+    "videoSha256": "0bd1b3a42e88704951283c3a1caa18ae713d494a9bb9d0212bbfbc4ffa8845f0"
+  },
+  {
+    "tag": "v0.1.7rc1",
+    "date": "2027-01-27",
+    "subject": "Candidata para Linux",
+    "commit": "162c1d77e42fc97884c84bfd26cd6879edcba58c",
+    "notBefore": 1801066380,
+    "bundleSha256": "11abe7dabdda0a6c6df6b56bba8b0a249126bb9aa712a0e1e5cb22cbb3888bdf",
+    "videoSha256": "a80fd616992e0c136027369603a9386248ca685f47a68fe94b551fe54f2151b9"
+  }
+]

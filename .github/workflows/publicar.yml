@@ -1,0 +1,26 @@
+name: Publicar versiones de MarginOCR
+on:
+  schedule:
+    - cron: '13,43 16 * * 3'
+    - cron: '13 17 * * 3'
+  workflow_dispatch:
+    inputs:
+      verificar:
+        description: Solo verificar activos y calendario
+        default: true
+        type: boolean
+concurrency:
+  group: marginocr-publicacion
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: bash .github/publicar.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERIFICAR: ${{ inputs.verificar }}
