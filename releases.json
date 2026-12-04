@@ -80,5 +80,15 @@
     "bundleSha256": "def2e673efff9d73cc994df6a1e5a8091aba3e727161c4e2fe02ac967393dbba",
     "assetName": "MarginOCR-0.2.0-beta.1.apk",
     "assetSha256": "ac337d436012c8906c1382cc290d8bc7d5f83fc1c8b88df494f430b761915339"
+  },
+  {
+    "tag": "v0.2.0-beta.2",
+    "date": "2027-02-10",
+    "subject": "Selección de corchetes en la foto",
+    "commit": "514f351a515322b6f9b85b99a86db157bed49bb9",
+    "notBefore": 1802275980,
+    "bundleSha256": "f60300d2aa36de7fa6e93762b507503fbce058f10f5dcd2ec4255ad6f69286f1",
+    "assetName": "MarginOCR-0.2.0-beta.2.apk",
+    "assetSha256": "05e8688ce03bb0817f9614153adf3f0720b2fa8cff78bffee3208028cd042e99"
   }
 ]
