@@ -90,5 +90,15 @@
     "bundleSha256": "f60300d2aa36de7fa6e93762b507503fbce058f10f5dcd2ec4255ad6f69286f1",
     "assetName": "MarginOCR-0.2.0-beta.2.apk",
     "assetSha256": "05e8688ce03bb0817f9614153adf3f0720b2fa8cff78bffee3208028cd042e99"
+  },
+  {
+    "tag": "v0.2.0-beta.3",
+    "date": "2027-02-17",
+    "subject": "Notas y Markdown local",
+    "commit": "224e91adc5dc332c13a6a85e1556b6490ea4fc98",
+    "notBefore": 1802880780,
+    "bundleSha256": "1a0ec55b0e43a993f98c866f3944f5af3c0e60ec543a353eb09032eca67faf5e",
+    "assetName": "MarginOCR-0.2.0-beta.3.apk",
+    "assetSha256": "ba4f8601afeaa6af4c76580d17c70cbd2b1c728cecf4b83a45169539e8f1ed51"
   }
 ]
