@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -u
+
+project=$(cd -- "$(dirname -- "$0")/.." && pwd -P) || exit 1
+cd -- "$project" || exit 1
+exec "$project/.venv/bin/python" "$project/scripts/launch_gui.py"

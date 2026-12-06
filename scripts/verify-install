@@ -1,0 +1,79 @@
+#!/usr/bin/env bash
+# Verificación post-instalación de MarginOCR
+# Uso: scripts/verify-install
+
+set -euo pipefail
+
+project=$(cd -- "$(dirname -- "$0")/.." && pwd -P)
+venv="$project/.venv/bin"
+
+ok=1
+
+echo "=== Verificación post-instalación MarginOCR ==="
+echo
+
+# 1. Entorno virtual
+if [[ -x "$venv/python" ]]; then
+    echo "[OK] Entorno virtual: $venv/python"
+else
+    echo "[FALLA] Entorno virtual no encontrado o no ejecutable"
+    ok=0
+fi
+
+# 2. Paquete instalado
+if "$venv/python" -c "import marginocr" 2>/dev/null; then
+    echo "[OK] Paquete marginocr importable"
+else
+    echo "[FALLA] marginocr no importable (pip install -e '.[dev,web]'?)"
+    ok=0
+fi
+
+# 3. Tesseract
+if command -v tesseract >/dev/null; then
+    langs=$(tesseract --list-langs 2>/dev/null | tail -n +2 | tr '\n' ' ')
+    if echo "$langs" | grep -q "spa" && echo "$langs" | grep -q "eng"; then
+        echo "[OK] Tesseract con spa+eng: $langs"
+    else
+        echo "[FALLA] Tesseract instalado pero faltan idiomas spa/eng"
+        ok=0
+    fi
+else
+    echo "[FALLA] Tesseract no instalado"
+    ok=0
+fi
+
+# 4. lsq
+if [[ -x "$venv/lsq" ]] && "$venv/lsq" --version 2>/dev/null | grep -q "lsq 0.1.0"; then
+    echo "[OK] lsq 0.1.0 en $venv/lsq"
+else
+    echo "[FALLA] lsq 0.1.0 no instalado (ejecuta scripts/install-lsq)"
+    ok=0
+fi
+
+# 5. Puertos
+for port in 53317 53318; do
+    if ss -ltn "sport = :$port" | grep -q ":$port "; then
+        echo "[AVISO] Puerto $port ocupado"
+    else
+        echo "[OK] Puerto $port disponible"
+    fi
+done
+
+# 6. Health check
+echo
+echo "--- Health check completo ---"
+if "$venv/marginocr" health 2>&1 | grep -q "Todos los componentes"; then
+    echo "[OK] Health check pasado"
+else
+    "$venv/marginocr" health
+    ok=0
+fi
+
+echo
+if [[ $ok -eq 1 ]]; then
+    echo "✓ Instalación verificada correctamente"
+    exit 0
+else
+    echo "✗ Hay problemas en la instalación (ver arriba)"
+    exit 1
+fi

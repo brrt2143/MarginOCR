@@ -1,0 +1,63 @@
+plugins {
+    id 'com.android.application'
+    id 'com.chaquo.python'
+}
+
+android {
+    namespace 'io.github.brrt2143.marginocr'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'io.github.brrt2143.marginocr'
+        minSdk 30
+        targetSdk 35
+        versionCode 4001
+        versionName '0.4.0-beta.1'
+        ndk {
+            abiFilters 'arm64-v8a', 'x86_64'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    sourceSets {
+        main.assets.srcDir layout.buildDirectory.dir('generated/ocr-assets')
+    }
+}
+
+chaquopy {
+    defaultConfig {
+        version '3.10'
+        buildPython(System.getenv('MARGINOCR_BUILD_PYTHON') ?: 'python3.10')
+        extractPackages 'marginocr'
+        pip {
+            install 'opencv-python-headless==4.5.1.48'
+            install 'numpy==1.26.2'
+            install 'Pillow==11.0.0'
+            install 'Flask==3.1.3'
+            install 'Werkzeug==3.1.9'
+            install 'waitress==3.0.2'
+        }
+    }
+    sourceSets {
+        main.srcDir '../../src'
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core:1.15.0'
+    implementation 'cz.adaptech.tesseract4android:tesseract4android:4.9.0'
+}
+
+def ocrAssets = layout.buildDirectory.dir('generated/ocr-assets')
+def prepareModels = tasks.register('prepareModels', Exec) {
+    def script = rootProject.file('preparar-modelos.sh')
+    inputs.file script
+    outputs.dir ocrAssets
+    commandLine 'sh', script.absolutePath, ocrAssets.get().asFile.absolutePath
+}
+tasks.named('preBuild') {
+    dependsOn prepareModels
+}

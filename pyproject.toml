@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "marginocr"
+version = "0.4.0b1"
+description = "Extrae fragmentos marcados en fotografías de libros y los exporta a Obsidian."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "MarginOCR"}]
+dependencies = [
+  "numpy",
+  "opencv-python-headless>=4.8",
+  "pillow",
+  "pytesseract",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+web = ["Flask>=3.1.3,<4", "Werkzeug>=3.1.9,<4", "waitress>=3.0.2,<4"]
+
+[project.scripts]
+marginocr = "marginocr.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+marginocr = ["templates/*.html", "templates/*.css", "templates/*.js", "templates/*.png"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"

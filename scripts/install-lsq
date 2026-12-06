@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+# Instala el receptor lsq 0.1.0 en el entorno virtual del proyecto.
+set -euo pipefail
+
+project=$(cd -- "$(dirname -- "$0")/.." && pwd -P)
+venv="$project/.venv/bin"
+
+if [[ ! -x "$venv/python" ]]; then
+    printf 'Primero prepara .venv según el README: python -m venv .venv && .venv/bin/python -m pip install -e ".[dev,web]"\n' >&2
+    exit 1
+fi
+
+# Si ya está instalado en el venv y tiene la versión correcta, salir.
+if [[ -e "$venv/lsq" || -L "$venv/lsq" ]]; then
+    if [[ "$("$venv/lsq" --version)" == 'lsq 0.1.0' ]]; then
+        printf 'Ya disponible: %s\n' "$venv/lsq"
+        exit 0
+    fi
+    printf 'Ya hay otra versión en %s. Indica un lsq 0.1.0 con --lsq.\n' "$venv/lsq" >&2
+    exit 1
+fi
+
+# Si está en PATH y tiene la versión correcta, copiar al venv.
+if command -v lsq >/dev/null && [[ "$(lsq --version)" == 'lsq 0.1.0' ]]; then
+    cp "$(command -v lsq)" "$venv/lsq"
+    chmod 755 "$venv/lsq"
+    printf 'Copiado desde PATH: %s → %s\n' "$(command -v lsq)" "$venv/lsq"
+    exit 0
+fi
+
+case "$(uname -m)" in
+    x86_64) checksum=1f9e8dc0ffc38e310a6d8a9faedc6cfb9c228ea9c12b7f52cfcad6e0292628d9 ;;
+    aarch64) checksum=8d581fd428ebdb7d2f977e5ed09d34fa18b616fc5092578a7888f5b1c9b2e143 ;;
+    *) printf 'Usa un lsq 0.1.0 compatible con tu arquitectura e indica --lsq.\n' >&2; exit 1 ;;
+esac
+
+asset="lsq-$(uname -m)-unknown-linux-gnu.tar.gz"
+temp=$(mktemp -d -- "$venv/.lsq-install.XXXXXX")
+trap 'rm -f -- "$temp/archive" "$temp/lsq"; rmdir -- "$temp"' EXIT
+
+printf 'Descargando lsq 0.1.0 (%s)…\n' "$asset"
+if ! curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+    --output "$temp/archive" "https://github.com/AlexDevFlow/lsq/releases/download/v0.1.0/$asset"; then
+    printf 'No se pudo descargar lsq desde GitHub. Prueba:\n  1. Descarga manual: https://github.com/AlexDevFlow/lsq/releases/tag/v0.1.0\n  2. Instala con --lsq /ruta/a/lsq\n' >&2
+    exit 1
+fi
+
+printf '%s  %s\n' "$checksum" "$temp/archive" | sha256sum --check --status || {
+    printf 'Checksum SHA-256 no coincide. El archivo puede estar corrupto.\n' >&2
+    exit 1
+}
+
+tar -xOzf "$temp/archive" -- lsq > "$temp/lsq"
+chmod 755 "$temp/lsq"
+if [[ "$("$temp/lsq" --version)" != 'lsq 0.1.0' ]]; then
+    printf 'El binario extraído no reporta "lsq 0.1.0".\n' >&2
+    exit 1
+fi
+
+ln -- "$temp/lsq" "$venv/lsq"
+printf 'lsq 0.1.0 instalado en %s\n' "$venv/lsq"

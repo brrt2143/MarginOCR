@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="application-name" content="MarginOCR">
+  <title>MarginOCR</title>
+  <link rel="stylesheet" href="{{ url_for('asset', name='marginocr.css') }}">
+  <script defer src="{{ url_for('asset', name='marginocr.js') }}"></script>
+</head>
+<body>
+{% macro csrf() %}<input type="hidden" name="csrf" value="{{ session.csrf }}">{% endmacro %}
+{% macro book_label(book) %}{{ [book.title, book.author, book.edition, book.isbn]|select|join(' · ') }}{% endmacro %}
+{% macro book_details(book) %}
+  {% if book.author or book.edition or book.isbn %}
+  <p class="book-details">{{ [book.author, book.edition, ('ISBN ' ~ book.isbn) if book.isbn else '']|select|join(' · ') }}</p>
+  {% endif %}
+  {% if book.tags %}<p class="book-tags">{{ book.tags|join(' · ') }}</p>{% endif %}
+{% endmacro %}
+{% macro book_fields(book) %}
+  <label class="grow">Título<input name="title" value="{{ book.title }}" required maxlength="180"></label>
+  <label class="grow">Autor<input name="author" value="{{ book.author }}" maxlength="180"></label>
+  <label class="grow">Edición<input name="edition" value="{{ book.edition }}" maxlength="180"></label>
+  <label class="grow">ISBN
+    <input name="isbn" value="{{ book.isbn }}" maxlength="32" autocomplete="off" placeholder="ISBN de 10 o 13 dígitos">
+  </label>
+  <label class="book-tags-field">Etiquetas
+    <input name="tags" value="{{ book.tags }}" maxlength="1000" placeholder="Separa las etiquetas con comas">
+  </label>
+{% endmacro %}
+{% macro quote_photo_nav(book_back, region) %}
+  {% if book_back and region %}
+  <nav class="quote-photo-nav" id="foto-cita" aria-label="Cita y foto" tabindex="-1">
+    <a class="action-link" href="{{ book_back }}">← Volver a Notas</a>
+    <a class="action-link" href="#{{ region }}">Editar esta cita</a>
+  </nav>
+  {% endif %}
+{% endmacro %}
+<header class="bar">
+  <div class="site-brand">
+    <a class="brand" href="{{ url_for('index') }}"><img src="{{ url_for('asset', name='marginocr-icon.png') }}" alt="" width="34" height="34">MarginOCR</a>
+    {% if session.authorized %}
+    <form class="session-exit" method="post" action="{{ url_for('logout') }}">{{ csrf() }}<button class="quiet">Salir</button></form>
+    {% endif %}
+  </div>
+  {% if session.authorized %}
+  <nav class="bar-nav" aria-label="Navegación principal">
+    <a class="nav-tab" href="{{ url_for('index') }}"{% if view == 'index' %} aria-current="page"{% elif view == 'job' and not book_back %} aria-current="location"{% endif %}>Bandeja</a>
+    <a class="nav-tab" href="{{ url_for('notes_index') }}"{% if view == 'notes' %} aria-current="page"{% elif view in ('book_notes', 'transcription') or (view == 'job' and book_back) %} aria-current="location"{% endif %}>Notas</a>
+  </nav>
+  {% endif %}
+</header>
+<main>
+{% for message in get_flashed_messages() %}<p class="notice" role="status">{{ message }}</p>{% endfor %}
+{% if view == 'login' %}
+  <section class="card login">
+    <h1>Acceso a MarginOCR</h1>
+    {% if invalid %}<p class="notice error" role="alert">El código de acceso no coincide.</p>{% endif %}
+    <form method="post">
+      {{ csrf() }}
+      <label for="token">Código de acceso de la terminal</label>
+      <input id="token" name="token" type="password" required autocomplete="off">
+      <button>Entrar</button>
+    </form>
+  </section>
+{% elif view == 'error' %}
+  <section class="card">
+    <h1>No se pudo completar la acción</h1>
+    <p role="alert">{{ message }}</p>
+    <a class="action-link" href="{{ url_for('index') }}">Volver a la bandeja</a>
+  </section>
+{% elif view == 'index' %}
+  {% set next_photo = photos|selectattr('pending')|first %}
+  <div class="reader-heading">
+  <h1>Bandeja de entrada</h1>
+  {% if next_photo %}
+  <div class="reader-tools">
+    <a class="notes-download" href="{{ url_for('job_page', job_id=next_photo.job.id,
+      _anchor='revisar-citas' if next_photo.job.book_id else none) }}">Continuar revisión</a>
+  </div>
+  {% endif %}
+  </div>
+  <section class="card">
+    <p class="section-label">Libro activo</p>
+    {% if active %}
+    <h2 class="book-title">{{ active.title }}</h2>
+    {{ book_details(active) }}
+    {% else %}
+    <h2>Ningún libro seleccionado</h2>
+    {% endif %}
+    {% if books and (not active or books|length > 1) %}
+    <form class="inline" method="post" action="{{ url_for('select_book') }}" data-autosubmit>
+      {{ csrf() }}
+      <label class="grow">{{ 'Cambiar libro' if active else 'Elige un libro' }}
+        <select name="book_id" required>
+          {% if not active %}<option value="" selected disabled>Selecciona un libro</option>{% endif %}
+          {% for book in books.values() %}
+          <option value="{{ book.id }}" {% if active and book.id == active.id %}selected{% endif %}>{{ book_label(book) }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <button>Activar</button>
+    </form>
+    {% endif %}
+    <details {% if not books or book_error %}open{% endif %}>
+      <summary>Añadir libro</summary>
+      {% if book_error %}<p class="notice error" role="alert">{{ book_error }}</p>{% endif %}
+      <form class="book-form" method="post" action="{{ url_for('add_book') }}">
+        {{ csrf() }}
+        {{ book_fields(book_form|default({})) }}
+        <div class="book-submit"><button>Crear y activar</button></div>
+      </form>
+    </details>
+  </section>
+  <section class="card" aria-labelledby="photos-heading">
+    <div class="split"><h2 id="photos-heading">Fotografías recibidas</h2><a class="action-link" href="{{ url_for('index') }}">Actualizar</a></div>
+    <div data-photos-url="{{ url_for('photo_list') }}">
+      {% include 'photos.html' %}
+    </div>
+    {% if allow_upload %}
+    <details><summary>Subir desde el navegador</summary>
+      <form method="post" action="{{ url_for('upload') }}" enctype="multipart/form-data">
+        {{ csrf() }}
+        <label>Libro de la fotografía
+          <select name="book_id">
+            <option value="">Sin asignar</option>
+            {% for book in books.values() %}<option value="{{ book.id }}" {% if active and book.id == active.id %}selected{% endif %}>{{ book_label(book) }}</option>{% endfor %}
+          </select>
+        </label>
+        <label>Fotografía <input name="photo" type="file" accept="image/jpeg,image/png" required></label>
+        <button>Subir</button>
+      </form>
+    </details>
+    {% endif %}
+  </section>
+  {% if active %}
+  <section class="card">
+    {% if has_vault %}
+    <h2>Exportación del libro</h2>
+    <div class="actions">
+      <form method="post" action="{{ url_for('export', book_id=active.id, action='exportar') }}">{{ csrf() }}<button class="secondary">Exportar a Obsidian</button></form>
+      <form method="post" action="{{ url_for('export', book_id=active.id, action='destilar') }}">{{ csrf() }}<button class="secondary">Enviar a destilar</button></form>
+    </div>
+    {% if allow_album %}
+      {% set album_photos = photos|selectattr('job.book_id', 'equalto', active.id)|list %}
+      {% if album_photos|length >= 2 %}
+      <details>
+        <summary>Crear álbum del libro</summary>
+        <form method="post" action="{{ url_for('album', book_id=active.id) }}">
+          {{ csrf() }}
+          <label>Portada
+            <select name="cover_id" required>
+              {% for photo in album_photos %}
+              <option value="{{ photo.job.id }}">{{ photo.job.name }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          <button>Preparar álbum</button>
+        </form>
+      </details>
+      {% endif %}
+    {% endif %}
+    {% endif %}
+    {% if not allow_album %}
+    <details>
+      <summary>Carpeta del libro en Linux</summary>
+      <p><code>{{ inbox_directory }}/{{ active.id }}/</code></p>
+    </details>
+    {% endif %}
+  </section>
+  {% endif %}
+{% elif view == 'notes' %}
+  <div class="reader-heading">
+  <h1>Notas de lectura</h1>
+  </div>
+  <form class="notes-search" role="search" method="get" action="{{ url_for('notes_index') }}">
+    <label for="buscar-notas">Buscar citas o libros</label>
+    <div class="search-controls">
+      <input id="buscar-notas" type="search" name="q" value="{{ query }}" maxlength="120"
+             placeholder="Frase, título, etiqueta, ISBN o página 7" enterkeyhint="search">
+      <button>Buscar</button>
+    </div>
+    {% if query %}
+    <div class="search-actions"><a class="action-link" href="{{ url_for('notes_index') }}">Limpiar búsqueda</a></div>
+    {% endif %}
+  </form>
+  {% if query %}
+  {% if matches %}
+  <section aria-labelledby="citas-encontradas">
+    <h2 id="citas-encontradas">Citas encontradas</h2>
+    {% if more_matches %}
+    <p class="muted">Se muestran las primeras {{ matches|length }} citas. Añade otra palabra o una página para reducir los resultados.</p>
+    {% endif %}
+    <ul class="search-results">
+      {% for match in matches %}
+      <li>
+        <article class="card search-result">
+          <h3>{{ match.book.title }}</h3>
+          {{ book_details(match.book) }}
+          <p class="search-context">
+            {{ 'Página ' ~ match.page_number if match.page_number is not none else 'Sin número de página' }}
+          </p>
+          <blockquote>{{ match.excerpt }}</blockquote>
+          {% if match.comment_excerpt %}<p class="search-comment"><strong>Comentario</strong> {{ match.comment_excerpt }}</p>{% endif %}
+          <a class="action-link" href="{{ url_for('book_notes', book_id=match.book.id, q=query,
+            _anchor='cita-' ~ match.job_id ~ '-' ~ match.region_id) }}">Abrir cita<span class="sr-only"> de {{ book_label(match.book) }}{% if match.page_number is not none %}, página {{ match.page_number }}{% endif %}</span></a>
+        </article>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+  {% if book_matches %}
+  <section aria-labelledby="libros-encontrados">
+    <h2 id="libros-encontrados">Libros encontrados</h2>
+    <ul class="notebooks result-books">
+      {% for book in book_matches %}
+      <li><a class="card notebook" href="{{ url_for('book_notes', book_id=book.id, q=query) }}">
+        <h3>{{ book.title }}</h3>{{ book_details(book) }}
+      </a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+  {% if not matches and not book_matches %}
+  <div class="card empty-state"><h2>Sin coincidencias</h2><p>Prueba con menos palabras o con el título del libro.</p></div>
+  {% endif %}
+  {% elif library %}
+  <ul class="notebooks">
+    {% for item in library %}
+    <li>
+      <a class="card notebook" href="{{ url_for('book_notes', book_id=item.book.id) }}">
+        <h2>{{ item.book.title }}</h2>
+        {{ book_details(item.book) }}
+        <span>{{ item.quote_count }} {{ 'cita aprobada' if item.quote_count == 1 else 'citas aprobadas' }} ·
+          {{ item.photo_count }} {{ 'foto transcrita' if item.photo_count == 1 else 'fotos transcritas' }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+  {% elif not unassigned %}
+  <p>Añade un libro o importa una foto para empezar.</p>
+  <a class="action-link" href="{{ url_for('index') }}">Ir a la bandeja</a>
+  {% endif %}
+  {% if not query and unassigned %}
+  <section class="card" aria-labelledby="unassigned-title">
+    <h2 id="unassigned-title">Transcripciones sin libro</h2>
+    <ul class="jobs">
+      {% for photo in unassigned %}
+      <li><a href="{{ url_for('transcription', job_id=photo.id) }}">{{ photo.name }}</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+{% elif view == 'book_notes' %}
+  <a class="action-link" href="{{ url_for('notes_index', q=query or none) }}">{{ '← Volver a los resultados' if query else '← Notas de lectura' }}</a>
+  <div class="reader-heading">
+    <h1>{{ book.title }}</h1>
+    {{ book_details(book) }}
+    <div class="reader-tools">
+      {% if notes %}
+      <a class="notes-download" href="{{ url_for('download_book_markdown', book_id=book.id) }}">Guardar notas como .md</a>
+      {% endif %}
+      {% if transcriptions %}<a class="action-link" href="#book-transcriptions">Ir a transcripciones</a>{% endif %}
+    </div>
+  </div>
+  <details class="card book-panel"{% if book_error %} open{% endif %}>
+    <summary>Editar ficha</summary>
+    {% if book_error %}<p class="notice error" role="alert">{{ book_error }}</p>{% endif %}
+    <form class="book-form" method="post" action="{{ url_for('edit_book', book_id=book.id, q=query or none) }}">
+      {{ csrf() }}
+      {{ book_fields(book_form|default(dict(book, tags=book.tags|join(', ')))) }}
+      <div class="book-submit"><button>Guardar ficha</button></div>
+    </form>
+  </details>
+  {% if notes %}
+  <details class="card book-panel">
+    <summary>Opciones de Markdown</summary>
+    <form class="book-form" method="get" action="{{ url_for('download_book_markdown', book_id=book.id) }}">
+      <label>Números de página
+        <select name="pagina"><option value="1">Incluir</option><option value="0">Omitir</option></select>
+      </label>
+      <label>Comentarios
+        <select name="comentarios"><option value="1">Incluir</option><option value="0">Omitir</option></select>
+      </label>
+      <div class="book-submit"><button>Guardar Markdown</button></div>
+    </form>
+  </details>
+  {% endif %}
+  <section class="reader-section" aria-labelledby="book-quotes">
+    <h2 id="book-quotes">Citas aprobadas</h2>
+    {% for note in notes %}
+    <article class="card reading-note" id="cita-{{ note.job_id }}-{{ note.region_id }}" tabindex="-1">
+      <div class="split">
+        <h3>{{ 'Página ' ~ note.page_number if note.page_number is not none else 'Sin número de página' }}</h3>
+        <a class="action-link" href="{{ url_for('job_page', job_id=note.job_id, desde='notas',
+          cita=note.region_id, q=query or none, _anchor='foto-cita') }}">Ver cita en la foto</a>
+      </div>
+      <blockquote>{{ note.text }}</blockquote>
+      {% if note.comment %}<p><strong>Comentario</strong> {{ note.comment }}</p>{% endif %}
+    </article>
+    {% else %}
+    <p>Aprueba una cita en la revisión para incluirla en las notas del libro.</p>
+    {% endfor %}
+  </section>
+  <section class="card" aria-labelledby="book-transcriptions">
+    <h2 id="book-transcriptions">Transcripciones de fotos</h2>
+    {% if transcriptions %}
+    <ul class="jobs">
+      {% for photo in transcriptions %}
+      <li>
+        <a href="{{ url_for('transcription', job_id=photo.id, desde='notas', q=query or none) }}">
+          {% if photo.page_number is not none %}<strong>Página {{ photo.page_number }}</strong><span>{{ photo.name }}</span>
+          {% else %}{{ photo.name }}{% endif %}
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p>Asigna al libro una foto con el OCR completado.</p>
+    <a class="action-link" href="{{ url_for('index') }}">Ir a la bandeja</a>
+    {% endif %}
+  </section>
+{% elif view == 'transcription' %}
+  <div class="split">
+    {% if book %}
+    <a class="action-link" href="{{ url_for('book_notes', book_id=book.id, q=query or none,
+      _anchor='cita-' ~ job.id ~ '-' ~ origin.cita if origin.get('cita') else 'book-transcriptions') }}">← Notas del libro</a>
+    {% else %}
+    <a class="action-link" href="{{ url_for('notes_index') }}">← Notas de lectura</a>
+    {% endif %}
+    <a class="action-link" href="{{ url_for('job_page', job_id=job.id, _anchor='foto-cita' if origin.get('cita') else none, **origin) }}">Ver foto</a>
+  </div>
+  <div class="reader-heading">
+    <h1>Transcripción</h1>
+    <p>{{ book.title ~ ' · ' if book else '' }}{{ job.name }}</p>
+  </div>
+  {% if lines %}
+  <article class="card transcription-copy" aria-label="Texto de la foto">{{ lines|join('\n') }}</article>
+  {% else %}
+  <p>No se encontraron palabras reconocibles en la foto.</p>
+  {% endif %}
+{% else %}
+  {% if book_back %}
+  <a class="action-link" href="{{ book_back }}">{{ '← Volver a la cita en Notas' if back_to_quote else '← Notas del libro' }}</a>
+  {% else %}
+  <a class="action-link" href="{{ url_for('index') }}">← Bandeja de entrada</a>
+  {% endif %}
+  <h1 class="filename">{{ job.name }}</h1>
+  <p class="byline">{{ books[job.book_id].title if job.book_id in books else 'Sin asignar' }} · {{ 'Pasaje sugerido' if suggestions and not job.result.regions else label }}</p>
+  {% if job.status == 'review' and (job.result.words or job.result.regions) %}
+  <div class="review-jumps">
+    {% if job.result.words %}<a class="action-link" href="#marcar-foto" data-open-underline>Subrayar foto</a>{% endif %}
+    {% if job.result.regions %}<a class="action-link" href="#revisar-citas">Ir a revisión</a>{% endif %}
+    {% if job.result.words %}<a class="action-link photo-transcription" href="{{ url_for('transcription', job_id=job.id, **origin) }}">Leer transcripción</a>{% endif %}
+  </div>
+  {% endif %}
+  {% if error %}
+  <p class="notice error" role="alert">{{ error }}{% if status == 409 %} <a href="{{ url_for('job_page', job_id=job.id) }}">Recargar la fotografía</a>{% endif %}</p>
+  {% endif %}
+  {% if job.book_id is none and books and job.status != 'running' %}
+  <section class="card">
+    {% if active %}
+    <form method="post" action="{{ url_for('assign', job_id=job.id) }}">
+      {{ csrf() }}
+      <button name="book_id" value="{{ active.id }}">Asignar a «{{ active.title }}»</button>
+    </form>
+    {% endif %}
+    {% if not active or books|length > 1 %}
+    <details {% if not active %}open{% endif %}>
+      <summary>{{ 'Elegir otro libro' if active else 'Elegir libro' }}</summary>
+      <form class="inline" method="post" action="{{ url_for('assign', job_id=job.id) }}">
+        {{ csrf() }}
+        <label class="grow">Libro de la fotografía
+          <select name="book_id" required>
+            <option value="">Selecciona un libro</option>
+            {% for book in books.values() %}{% if not active or book.id != active.id %}<option value="{{ book.id }}">{{ book_label(book) }}</option>{% endif %}{% endfor %}
+          </select>
+        </label>
+        <button>Asignar</button>
+      </form>
+    </details>
+    {% endif %}
+  </section>
+  {% endif %}
+  {% if job.status == 'error' %}
+  <form class="card" method="post" action="{{ url_for('retry', job_id=job.id) }}">
+    {{ csrf() }}<p role="alert">{{ job.error }}</p><button>Reintentar OCR</button>
+  </form>
+  {% endif %}
+  {% if job.status == 'review' %}
+    {% if job.result.words %}
+    {% set manual_underlines = job.result.regions|selectattr('kind', 'equalto', 'underline')|selectattr('subtype', 'equalto', 'manual')|list %}
+    <section class="card passage" id="marcar-foto" aria-labelledby="passage-title" tabindex="-1">
+      <h2 id="passage-title">Marcar una cita</h2>
+      <form method="post" action="{{ url_for('add_bracket', job_id=job.id, **origin) }}" data-bracket
+        data-preview-url="{{ url_for('preview_bracket', job_id=job.id) }}"
+        data-underline-url="{{ url_for('add_underline', job_id=job.id, **origin) }}"
+        data-underline-preview="{{ url_for('preview_underline', job_id=job.id) }}"
+        data-default-mode="{{ 'underline' if not suggestions and (manual_underlines or not job.result.regions) else 'bracket' }}"
+        data-underlines="{{ manual_underlines|map(attribute='word_ids')|list|tojson|forceescape }}"
+        data-words="{{ job.result.words | tojson | forceescape }}">
+        {{ csrf() }}
+        <div class="passage-picker" hidden>
+          <div class="passage-modes" role="group" aria-label="Cómo marcar la cita">
+            <button type="button" data-passage-mode="underline" aria-pressed="false">Subrayar foto</button>
+            <button type="button" data-passage-mode="bracket" aria-pressed="false">Entre corchetes</button>
+          </div>
+          {% if suggestions %}
+          <details class="passage-suggestions" {% if suggestions|length > 1 %}open{% endif %}>
+            <summary>{{ 'Pasaje sugerido por el OCR' if suggestions|length == 1 else 'Pasajes sugeridos por el OCR' }}</summary>
+            {% for quote in suggestions %}
+            <button type="button" class="secondary passage-option" data-suggestion
+              data-first="{{ quote.first }}" data-last="{{ quote.last }}">
+              {{ quote.text|truncate(150) }}
+            </button>
+            {% endfor %}
+          </details>
+          {% endif %}
+          <div class="passage-toolbar">
+            <p id="seleccion-ocr" role="status" aria-live="polite">Toca la primera y la última palabra en la foto.</p>
+            <div class="passage-tools">
+              <button type="button" class="quiet" data-pan aria-pressed="false" hidden>Mover foto</button>
+              <button type="button" class="quiet" data-zoom aria-pressed="false">Ampliar foto</button>
+            </div>
+          </div>
+        </div>
+
+        {{ quote_photo_nav(book_back, origin.get('cita')) }}
+        <figure class="preview passage-preview" aria-label="Fotografía para seleccionar el pasaje">
+          <div class="passage-image">
+            <img src="{{ url_for('preview', job_id=job.id) }}" alt="Fotografía y contornos detectados" draggable="false">
+            <svg class="passage-overlay" viewBox="0 0 {{ job.result.width }} {{ job.result.height }}"
+              preserveAspectRatio="none" aria-hidden="true" hidden>
+              <g data-saved-underlines></g>
+              <g data-range></g>
+              <path class="passage-stroke" data-stroke></path>
+            </svg>
+          </div>
+        </figure>
+
+        <div class="passage-summary" hidden>
+          <div class="passage-endpoints" aria-label="Extremos de la cita">
+            <button type="button" class="secondary" data-endpoint="first_word" aria-pressed="true">
+              <span>Inicio</span><strong data-label>Por elegir</strong>
+            </button>
+            <button type="button" class="secondary" data-endpoint="last_word" aria-pressed="false">
+              <span>Fin</span><strong data-label>Por elegir</strong>
+            </button>
+          </div>
+          <p class="passage-error" role="status" hidden></p>
+          <blockquote class="passage-quote" aria-label="Vista previa de la cita" aria-live="polite" hidden></blockquote>
+        </div>
+
+        <details class="passage-lists" open>
+          <summary>Elegir desde la lista de palabras</summary>
+          <label>Primera palabra
+            <select name="first_word" required>
+              <option value="" selected disabled>Elige el comienzo</option>
+              {% for word in job.result.words %}<option value="{{ word.id }}">{{ loop.index }} · {{ word.text }}</option>{% endfor %}
+            </select>
+          </label>
+          <label>Última palabra
+            <select name="last_word" required>
+              <option value="" selected disabled>Elige el final</option>
+              {% for word in job.result.words %}<option value="{{ word.id }}">{{ loop.index }} · {{ word.text }}</option>{% endfor %}
+            </select>
+          </label>
+        </details>
+        <div class="passage-actions">
+          <button data-add-passage>Añadir a revisión</button>
+          <noscript><button class="secondary" formaction="{{ url_for('add_underline', job_id=job.id, **origin) }}">Añadir subrayado a revisión</button></noscript>
+          <button type="button" class="secondary" data-reset hidden>Limpiar selección</button>
+        </div>
+        <p class="notice" data-review-blocked hidden>
+          <span id="motivo-guardar">Guarda tus cambios antes de añadir otra cita.</span>
+          <a href="#guardar-revision" aria-describedby="motivo-guardar">Ir a guardar</a>
+        </p>
+      </form>
+    </section>
+    {% else %}
+    {{ quote_photo_nav(book_back, origin.get('cita')) }}
+    <figure class="preview"><img src="{{ url_for('preview', job_id=job.id) }}" alt="Fotografía y contornos detectados"></figure>
+    {% endif %}
+    {% if job.result.regions %}
+    <form method="post" action="{{ url_for('save_review', job_id=job.id, **origin) }}"
+          data-review{% if unsaved %} data-unsaved="true"{% endif %}>
+      {{ csrf() }}<input type="hidden" name="revision" value="{{ saved.revision }}">
+      <section class="card review-panel" id="revisar-citas" tabindex="-1">
+        <div class="split">
+          <h2>Revisión de citas</h2>
+          <a class="action-link" href="#guardar-revision">Ir a guardar</a>
+        </div>
+        <label>Número de página
+          <input type="number" inputmode="numeric" min="1" max="999999" name="page_number" value="{{ saved.page_number or '' }}">
+        </label>
+      </section>
+      {% for region in job.result.regions %}
+      {% set position = loop.index0 %}
+      {% set entry = saved.decisions.get(region.id, {}) %}
+      <fieldset class="card" id="{{ region.id }}">
+        <legend>{{ loop.index }}. {{ 'Subrayado manual' if region.kind == 'underline' and region.subtype == 'manual' else {'highlight': 'Resaltado', 'underline': 'Subrayado', 'circle': 'Círculo', 'margin_mark': 'Marca de margen', 'bracket': 'Cita entre corchetes'}.get(region.kind, region.kind) }}</legend>
+        <label><span id="texto-cita-{{ position }}">Cita</span>
+          <textarea name="text_{{ position }}" aria-labelledby="texto-cita-{{ position }}" rows="3" maxlength="8000">{{ entry.get('text', region.text) }}</textarea>
+        </label>
+        <div class="decisions" role="group" aria-label="Decisión para la cita {{ loop.index }}">
+          {% for key, option in [('approved', 'Aprobar'), ('rejected', 'Rechazar'), ('pending', 'Pendiente')] %}
+          <label>
+            <input type="radio" name="state_{{ position }}" value="{{ key }}" {% if entry.get('state', 'pending') == key %}checked{% endif %}>
+            <span>{{ option }}</span>
+          </label>
+          {% endfor %}
+        </div>
+        <details {% if entry.get('comment') %}open{% endif %}>
+          <summary>Comentario</summary>
+          <label class="comment"><span class="sr-only">Comentario para la cita {{ loop.index }}</span>
+            <textarea name="comment_{{ position }}" rows="2" maxlength="2000">{{ entry.get('comment', '') }}</textarea>
+          </label>
+        </details>
+      </fieldset>
+      {% endfor %}
+      <div class="review-actions" id="guardar-revision" tabindex="-1">
+        <div role="status"><p class="notice" data-review-dirty hidden></p></div>
+        <button {% if next_id %}class="secondary"{% endif %}>Guardar revisión</button>
+        {% if next_id %}<button name="continue" value="next">Guardar y ver siguiente</button>{% endif %}
+      </div>
+    </form>
+    {% else %}
+    {% if not job.result.words %}<p>No se encontraron palabras reconocibles en la foto.</p>{% endif %}
+    {% if next_id %}<a class="action-link" href="{{ url_for('job_page', job_id=next_id) }}">Ver la siguiente foto para revisar</a>{% endif %}
+    {% endif %}
+  {% else %}
+    <figure class="preview"><img src="{{ url_for('preview', job_id=job.id) }}" alt="Fotografía original"></figure>
+    {% if job.status in ('queued', 'running') %}
+    <a class="action-link" href="{{ url_for('job_page', job_id=job.id) }}">Actualizar el estado de la foto</a>
+    {% endif %}
+  {% endif %}
+{% endif %}
+</main>
+</body>
+</html>
